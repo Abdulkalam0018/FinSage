@@ -145,3 +145,7 @@ broker_mode(broker::Broker) = throw(
 )
 
 is_live(broker::Broker) = broker_mode(broker) === LIVE
+
+# Broker APIs normally send text or a numeric error code in these fields.
+broker_error_text(value, fallback::String) =
+    value isa Union{AbstractString, Real} ? string(value) : fallback

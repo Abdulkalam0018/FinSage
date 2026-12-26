@@ -133,7 +133,7 @@ Write a payload where the dashboard can read it.
 function write_dashboard(payload::AbstractDict, path::AbstractString)
     mkpath(dirname(abspath(path)))
     open(path, "w") do handle
-        JSON3.pretty(handle, payload)
+        JSON3.write(handle, payload)
         println(handle)
     end
     return path

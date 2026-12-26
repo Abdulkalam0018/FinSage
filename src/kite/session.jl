@@ -198,12 +198,12 @@ function kite_call(session::KiteSession, request::KiteRequest)
     # through a path that does not infer. Any JSON value is a valid document, including a
     # bare number, so the top level is narrowed here rather than left to fail deeper down.
     parsed = try
-        JSON3.read(response.body)
+        JSON3.parse(response.body)
     catch error
         error isa InterruptException && rethrow()
         throw(KiteError(response.status, string("unreadable reply: ", response.body)))
     end
-    parsed isa AbstractDict || throw(
+    parsed isa typeof(JSON3.Object()) || throw(
         KiteError(
             response.status,
             string("the reply is a ", typeof(parsed), ", not an object: ", response.body),
@@ -214,12 +214,12 @@ function kite_call(session::KiteSession, request::KiteRequest)
         throw(
             KiteError(
                 response.status,
-                string(get(parsed, "message", "no message"), " [", get(parsed, "error_type", "unknown"), "]"),
+                string(broker_error_text(get(parsed, "message", nothing), "no message"), " [", broker_error_text(get(parsed, "error_type", nothing), "unknown"), "]"),
             ),
         )
     end
     get(parsed, "status", "") == "success" ||
-        throw(KiteError(response.status, string("status was ", get(parsed, "status", "absent"))))
+        throw(KiteError(response.status, string("status was ", broker_error_text(get(parsed, "status", nothing), "absent"))))
 
     # `data` is narrowed here rather than at every call site. Kite sends an object; a reply
     # whose data is a number or a list is one this client cannot read, and saying so once is

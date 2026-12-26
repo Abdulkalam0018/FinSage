@@ -246,12 +246,12 @@ function groww_call(session::GrowwSession, request::GrowwRequest)
     # through a path that does not infer. Any JSON value is a valid document, including a
     # bare number, so the top level is narrowed here rather than left to fail deeper down.
     parsed = try
-        JSON3.read(response.body)
+        JSON3.parse(response.body)
     catch error
         error isa InterruptException && rethrow()
         throw(GrowwError(response.status, string("unreadable reply: ", response.body)))
     end
-    parsed isa AbstractDict || throw(
+    parsed isa typeof(JSON3.Object()) || throw(
         GrowwError(
             response.status,
             string("the reply is a ", typeof(parsed), ", not an object: ", response.body),
@@ -263,10 +263,10 @@ function groww_call(session::GrowwSession, request::GrowwRequest)
     if get(parsed, "status", "") == "FAILURE"
         detail = get(parsed, "error", nothing)
         code, message = if detail isa AbstractDict
-            String(string(get(detail, "code", ""))),
-                String(string(get(detail, "message", "no message")))
+            broker_error_text(get(detail, "code", nothing), ""),
+                broker_error_text(get(detail, "message", nothing), "no message")
         else
-            "", string(detail)
+            "", broker_error_text(detail, "no message")
         end
         throw(GrowwError(response.status, code, message))
     end

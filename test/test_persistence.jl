@@ -140,9 +140,11 @@ end
             end
 
             bundle = JSON3.read(original, Dict{String, Any})
-            bundle["schema"] = 99
-            write(path, JSON3.write(bundle))
-            @test_throws ModelFileError load_model(path)
+            for invalid_schema in (99, Dict("unexpected" => [1, 2]))
+                bundle["schema"] = invalid_schema
+                write(path, JSON3.write(bundle))
+                @test_throws ModelFileError load_model(path)
+            end
 
             bundle = JSON3.read(original, Dict{String, Any})
             delete!(bundle, "scaler")

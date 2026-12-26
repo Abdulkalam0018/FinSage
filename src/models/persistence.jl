@@ -200,7 +200,8 @@ function load_model(path::AbstractString)
         throw(ModelFileError(string(path, ": ", sprint(showerror, error))))
     end
 
-    schema = haskey(bundle, "schema") ? bundle["schema"] : nothing
+    schema = get(bundle, "schema", nothing)
+    schema isa Real || throw(ModelFileError(string(path, ": expected a numeric model schema")))
     schema == MODEL_SCHEMA_VERSION || throw(
         ModelFileError(
             string(
