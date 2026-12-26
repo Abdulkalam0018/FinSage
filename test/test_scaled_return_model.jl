@@ -442,11 +442,11 @@ end
             examples = sr_examples()[1:400]
             blanked = TrainingExample[
                 TrainingExample(
-                        FeatureVector(
-                            symbol = example.features.symbol, as_of = example.features.as_of,
-                        ),
-                        example.label,
-                    ) for example in examples[301:400]
+                    FeatureVector(
+                        symbol = example.features.symbol, as_of = example.features.as_of,
+                    ),
+                    example.label,
+                ) for example in examples[301:400]
             ]
             model = BayesianVolatilityModel(; horizon_bars = 1)
             fit!(model, vcat(examples[1:300], blanked))

@@ -726,10 +726,10 @@ function return_predictive(filter::DiscountedVarianceFilter; horizon_bars::Integ
     horizon = Float64(horizon_bars)
     components = [
         student_t(
-                horizon * filter.centre,
-                sqrt(horizon * evolved_rate(filter, index) / evolved_shape(filter, index)),
-                2 * evolved_shape(filter, index),
-            ) for index in 1:n_components(filter)
+            horizon * filter.centre,
+            sqrt(horizon * evolved_rate(filter, index) / evolved_shape(filter, index)),
+            2 * evolved_shape(filter, index),
+        ) for index in 1:n_components(filter)
     ]
     return MixtureModel(components, discount_weights(filter))
 end

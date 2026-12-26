@@ -372,9 +372,9 @@ end
                 as_of = moment,
                 positions = [
                     ExternalPosition(
-                            symbol = position.symbol, quantity = position.quantity,
-                            average_price = position.average_price,
-                        ) for position in values(session.broker.positions)
+                        symbol = position.symbol, quantity = position.quantity,
+                        average_price = position.average_price,
+                    ) for position in values(session.broker.positions)
                 ],
             )
             result = reconcile!(session, agreeing)

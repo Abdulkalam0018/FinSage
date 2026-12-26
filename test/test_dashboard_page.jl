@@ -1,3 +1,18 @@
+module DashboardExample
+    include(joinpath(@__DIR__, "..", "examples", "dashboard.jl"))
+end
+
+@testset "dashboard example selects history by requested mode" begin
+    withenv("GROWW_API_KEY" => "demo-key", "GROWW_API_SECRET" => nothing) do
+        bars = DashboardExample.history("SYNTH", 1, true)
+        @test length(bars) == 252
+        @test all(bar -> bar.symbol == "SYNTH", bars)
+    end
+    withenv("GROWW_API_KEY" => nothing) do
+        @test_throws "needs real history" DashboardExample.history("RELIANCE", 1, false)
+    end
+end
+
 # The page has one property that matters more than how it looks: it opens from the filesystem,
 # offline, with no build step. Everything here is a way of checking it still does.
 

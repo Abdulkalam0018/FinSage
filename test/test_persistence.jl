@@ -122,6 +122,11 @@ end
             save_model(persist_fitted(), path)
             original = read(path, String)
 
+            # A file containing the path to a model is not itself a model.
+            indirect = joinpath(dir, "indirect.json")
+            write(indirect, path)
+            @test_throws ModelFileError load_model(indirect)
+
             @test_throws ModelFileError load_model(joinpath(dir, "absent.json"))
 
             write(joinpath(dir, "bad.json"), "{not json")
@@ -135,9 +140,11 @@ end
             end
 
             bundle = JSON3.read(original, Dict{String, Any})
-            bundle["schema"] = 99
-            write(path, JSON3.write(bundle))
-            @test_throws ModelFileError load_model(path)
+            for invalid_schema in (99, Dict("unexpected" => [1, 2]))
+                bundle["schema"] = invalid_schema
+                write(path, JSON3.write(bundle))
+                @test_throws ModelFileError load_model(path)
+            end
 
             bundle = JSON3.read(original, Dict{String, Any})
             delete!(bundle, "scaler")

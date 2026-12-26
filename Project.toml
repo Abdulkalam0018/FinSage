@@ -1,6 +1,6 @@
 name = "BayesTrade"
 uuid = "e40b82ff-92b0-47ec-9a83-72225fe293e6"
-authors = ["Md Abdul Kalam"]
+authors = ["Harsh Singh", "Md Abdul Kalam"]
 version = "0.1.0"
 
 [deps]
@@ -27,12 +27,12 @@ Dates = "1"
 Distributions = "0.25"
 HTTP = "1"
 InteractiveUtils = "1"
-JET = "0.9, 0.10, 0.11, 0.12"
+JET = "0.9, 0.10, 0.11, 0.12, 0.13"
 JSON3 = "1"
 LinearAlgebra = "1"
 Printf = "1"
 Random = "1"
-SHA = "0.7"
+SHA = "0.7, 1"
 SpecialFunctions = "2"
 Statistics = "1"
 StatsBase = "0.34"

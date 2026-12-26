@@ -88,13 +88,13 @@ function rebuild_account(path::AbstractString)
     for line in eachline(path)
         isempty(strip(line)) && continue
         entry = try
-            JSON3.read(line)
+            JSON3.parse(line)
         catch error
             error isa InterruptException && rethrow()
             torn += 1
             continue
         end
-        entry isa AbstractDict || continue
+        entry isa typeof(JSON3.Object()) || continue
         event = get(entry, "event", "")
 
         if event == "session_started"

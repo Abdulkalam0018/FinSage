@@ -54,12 +54,12 @@ function read_journal(path::AbstractString)
     for line in eachline(path)
         isempty(strip(line)) && continue
         entry = try
-            JSON3.read(line)
+            JSON3.parse(line)
         catch error
             error isa InterruptException && rethrow()
             continue    # a torn final write, not a reason to discard the rest
         end
-        entry isa AbstractDict || continue
+        entry isa typeof(JSON3.Object()) || continue
         entries += 1
 
         event = get(entry, "event", "")

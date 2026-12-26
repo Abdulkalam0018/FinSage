@@ -117,11 +117,11 @@ rm_predict(model, example) = predict(
         examples, _ = rm_examples()
         blanked = TrainingExample[
             TrainingExample(
-                    FeatureVector(
-                        symbol = example.features.symbol, as_of = example.features.as_of,
-                    ),
-                    example.label,
-                ) for example in examples[501:800]
+                FeatureVector(
+                    symbol = example.features.symbol, as_of = example.features.as_of,
+                ),
+                example.label,
+            ) for example in examples[501:800]
         ]
         model = rm_fitted(; examples = vcat(examples[1:500], blanked))
         @test n_skipped(model.filter) == 300
@@ -131,11 +131,11 @@ rm_predict(model, example) = predict(
 
         all_blank = TrainingExample[
             TrainingExample(
-                    FeatureVector(
-                        symbol = example.features.symbol, as_of = example.features.as_of,
-                    ),
-                    example.label,
-                ) for example in examples[1:500]
+                FeatureVector(
+                    symbol = example.features.symbol, as_of = example.features.as_of,
+                ),
+                example.label,
+            ) for example in examples[1:500]
         ]
         @test_throws ArgumentError fit!(rm_model(), all_blank)
     end

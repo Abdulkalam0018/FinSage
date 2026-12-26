@@ -420,9 +420,9 @@ end
         # it.
         packed = Dict(
             string("NAME", index) => rk_position(
-                    string("NAME", index), 0.1;
-                    sector = string("sector", index)
-                )
+                string("NAME", index), 0.1;
+                sector = string("sector", index)
+            )
                 for index in 1:6
         )
         full_book = rk_portfolio(positions = packed)
@@ -434,9 +434,9 @@ end
 
         roomy = Dict(
             string("NAME", index) => rk_position(
-                    string("NAME", index), 0.1;
-                    sector = string("sector", index)
-                )
+                string("NAME", index), 0.1;
+                sector = string("sector", index)
+            )
                 for index in 1:5
         )
         under = review(intent, rk_portfolio(positions = roomy), limits; sector = "fresh")
@@ -448,9 +448,9 @@ end
     @testset "too many names refuses a new one but not an existing one" begin
         many = Dict(
             string("NAME", index) => rk_position(
-                    string("NAME", index), 0.01;
-                    sector = string("sector", index)
-                )
+                string("NAME", index), 0.01;
+                sector = string("sector", index)
+            )
                 for index in 1:limits.max_open_positions
         )
         portfolio = rk_portfolio(positions = many)

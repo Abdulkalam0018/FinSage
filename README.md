@@ -1,18 +1,15 @@
-# BayesTrade.jl
+# FinSage | Bayesian Backtesting and Paper Trading in Julia
 
-**Author and maintainer:** Md Abdul Kalam
+FinSage uses the BayesTrade.jl package to replay historical data, estimate uncertainty
+and run a simulated trading session. Harsh Singh authored the original BayesTrade.jl
+implementation. Md Abdul Kalam maintains this repository.
 
-**GitHub:** https://github.com/Abdulkalam0018
+## Project highlights
 
-A modular, uncertainty-aware algorithmic trading system.
-
-## Resume highlights
-
-- Built a modular Bayesian trading system in Julia with closed-form conjugate inference, online volatility filtering, and hidden-Markov regime detection.
-- Designed a leak-free walk-forward backtesting pipeline with calibration, reliability scoring, model versioning, and reproducible replay.
-- Implemented deterministic pre-execution risk controls for position, sector, portfolio, drawdown, liquidity, and kill-switch limits.
-- Built a paper-trading session, JSON journal, account reconciliation, recovery paths, health checks, and broker-independent execution interface.
-- Added documented Zerodha Kite and Groww integrations behind transport abstractions, with live-trading safety gates disabled by default.
+- Combines Bayesian return, volatility and market-regime estimates using weights learned from past predictive performance.
+- Replays historical bars chronologically and scores forecasts once outcomes become observable.
+- Applies position, sector, liquidity and drawdown limits before submitting simulated orders.
+- Journals paper-trading decisions and renders an offline HTML dashboard for reviewing calibration and risk decisions.
 
 > We don't predict the future. We quantify it.
 
@@ -63,10 +60,9 @@ market data ──▶ feature engine ──▶ modular Bayesian models ──▶
                                               decision engine ──▶ risk engine ──▶ execution
 ```
 
-Six independently replaceable models (price/momentum, volatility, fundamentals,
-news/sentiment, market regime, portfolio context) each produce a probabilistic result. A
-hierarchical fusion layer weights them by learned reliability rather than averaging them,
-and emits a single posterior over the forward return.
+The examples combine three models for return, volatility and market regime. Each
+produces a probabilistic result. The fusion layer weights their predictions by
+learned reliability and emits a single posterior over the forward return.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the component map,
 [docs/MODELS.md](docs/MODELS.md) for the probabilistic models, and
@@ -96,8 +92,7 @@ julia --project=. examples/paper_session.jl 1400 journal.jsonl
 ```
 
 `backtest.jl` runs two markets deliberately: one whose returns carry genuine
-autocorrelation, and one with none. The system trades the first and declines
-every bar of the second. Showing only the second makes it look inert; showing
+autocorrelation, and one with none. The example prints decision counts for each scenario. Showing only the second makes it look inert; showing
 only the first makes it look like a backtest.
 
 `paper_session.jl` is the same code path a live session would run. The only
@@ -106,6 +101,17 @@ decision, risk or execution path changes when the feed becomes real.
 
 With a journal path it appends one JSON line per decision as it happens, so a
 session that is killed keeps everything up to the last line.
+
+## Dashboard demo
+
+From the repository root, generate a self-contained HTML dashboard on synthetic data:
+
+```sh
+julia --project=. examples/dashboard.jl
+```
+
+For Groww historical data or the local HTTP server, use the setup commands in
+[the dashboard example](examples/dashboard.jl).
 
 ## Going live
 
