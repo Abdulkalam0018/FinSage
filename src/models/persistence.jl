@@ -191,20 +191,14 @@ Read a model written by [`save_model`](@ref), verifying it round-tripped.
 """
 function load_model(path::AbstractString)
     isfile(path) || throw(ModelFileError(string("no such model file: ", path)))
-    # Lazy rather than typed: the typed read builds its container through a path that does
-    # not infer, and the lazy object indexes by string just as well.
-    parsed = try
-        JSON3.read(read(path, String))
+    bundle = try
+        # Parse the file contents directly. JSON3.read also accepts filenames,
+        # so passing it a short string could open a second file.
+        JSON3.parse(read(path, String))::typeof(JSON3.Object())
     catch error
         error isa InterruptException && rethrow()
         throw(ModelFileError(string(path, ": ", sprint(showerror, error))))
     end
-
-    # A bare number or list is valid JSON, so narrow here rather than fail below with a
-    # method error naming JSON3 internals instead of the file.
-    parsed isa AbstractDict ||
-        throw(ModelFileError(string(path, ": holds a ", typeof(parsed), ", not a bundle")))
-    bundle = parsed
 
     schema = haskey(bundle, "schema") ? bundle["schema"] : nothing
     schema == MODEL_SCHEMA_VERSION || throw(

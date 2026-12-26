@@ -122,6 +122,11 @@ end
             save_model(persist_fitted(), path)
             original = read(path, String)
 
+            # A file containing the path to a model is not itself a model.
+            indirect = joinpath(dir, "indirect.json")
+            write(indirect, path)
+            @test_throws ModelFileError load_model(indirect)
+
             @test_throws ModelFileError load_model(joinpath(dir, "absent.json"))
 
             write(joinpath(dir, "bad.json"), "{not json")
