@@ -16,12 +16,20 @@ tests pass in CI and the capability is reachable from the CLI or the API.
 | 9 | Deterministic risk engine | done |
 | 10 | Paper broker | done |
 | 11 | Live market feed and tick aggregation | done |
-| 12 | Dashboard payload (JSON contract; no page in-tree) | done |
+| 12 | JSON dashboard payload and self-contained HTML page | done |
 | 13 | Zerodha Kite: binary tick protocol and REST client | done (no live credentials) |
 | 14 | Extended paper trading | harness built; needs weeks of live running |
 | 15 | Small live capital, only if 14 justifies it | pending |
 
-## Definition of done for the MVP
+## Current entry points
+
+Run `julia --project=. examples/backtest.jl` for historical replay and calibration, or
+`julia --project=. examples/paper_session.jl` for a tick-driven paper session on synthetic
+data. The [dashboard example](../examples/dashboard.jl) generates the HTML report.
+
+## Planned MVP convenience API
+
+The proposed completion criteria below describe future entry points.
 
 ```julia
 BayesTrade.backtest()

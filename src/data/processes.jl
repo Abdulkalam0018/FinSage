@@ -217,7 +217,7 @@ stationary_distribution(process::RegimeSwitchingReturns) =
     stationary_distribution(process.transitions)
 
 function stationary_distribution(transitions::AbstractMatrix{<:Real})
-    n = Base.size(transitions, 1)
+    n = Int(Base.size(transitions, 1))::Int
     Base.size(transitions, 2) == n ||
         throw(ArgumentError(string("a transition matrix must be square, got ", Base.size(transitions))))
     # Built entrywise rather than from `transpose(transitions) - I`, which does not infer
