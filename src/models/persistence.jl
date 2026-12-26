@@ -172,8 +172,14 @@ end
 function write_bundle(bundle::Dict{String, Any}, path::AbstractString)
     mkpath(dirname(abspath(path)))
     open(path, "w") do handle
-        JSON3.pretty(handle, bundle)
-        println(handle)
+        # Keep each section on its own line without reparsing the serialized model.
+        println(handle, "{")
+        for (index, (key, value)) in enumerate(bundle)
+            print(handle, "    ", JSON3.write(key), ": ")
+            JSON3.write(handle, value)
+            println(handle, index == length(bundle) ? "" : ",")
+        end
+        println(handle, "}")
     end
     return path
 end

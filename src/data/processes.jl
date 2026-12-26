@@ -241,7 +241,7 @@ function stationary_distribution(transitions::AbstractMatrix{<:Real})
             "the transition matrix is reducible, so it has no unique stationary distribution",
         ),
     )
-    return factorisation \ target
+    return ldiv!(factorisation, target)
 end
 
 function simulate(process::RegimeSwitchingReturns, n_bars::Integer, rng::AbstractRNG)
