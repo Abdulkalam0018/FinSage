@@ -393,9 +393,9 @@ function act!(session::PaperTradingSession, bar::Bar, price::Quote)
 
     results = Tuple(
         predict(
-                model, vector; symbol = session.symbol, as_of = bar.timestamp,
-                horizon_bars = session.horizon_bars,
-            ) for model in ready
+            model, vector; symbol = session.symbol, as_of = bar.timestamp,
+            horizon_bars = session.horizon_bars,
+        ) for model in ready
     )
     prediction = fuse(session.reliability, results)
     session.counters.predictions += 1
@@ -553,11 +553,11 @@ function decision_record(
         "approved" => ruling.approved_weight,
         "risk_checks" => [
             Dict{String, Any}(
-                    "name" => string(check.name), "status" => slug(check.status),
-                    "observed" => jsonable(check.observed),
-                    "allowed" => jsonable(check.allowed),
-                    "detail" => check.detail,
-                ) for check in ruling.checks
+                "name" => string(check.name), "status" => slug(check.status),
+                "observed" => jsonable(check.observed),
+                "allowed" => jsonable(check.allowed),
+                "detail" => check.detail,
+            ) for check in ruling.checks
         ],
         # what actually happened
         "order_id" => order_id,

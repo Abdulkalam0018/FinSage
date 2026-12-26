@@ -56,9 +56,9 @@ function dashboard_payload(
     calibration = report.calibration
     coverage = [
         Dict{String, Any}(
-                "level" => point.level, "empirical" => point.empirical,
-                "error" => coverage_error(point),
-            ) for point in calibration.coverage
+            "level" => point.level, "empirical" => point.empirical,
+            "error" => coverage_error(point),
+        ) for point in calibration.coverage
     ]
 
     decisions = Vector{Dict{String, Any}}()

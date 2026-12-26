@@ -457,12 +457,12 @@ reconciliation_record(result::Reconciliation) = Dict{String, Any}(
     "detail" => result.detail,
     "discrepancies" => [
         Dict{String, Any}(
-                "kind" => string(item.kind),
-                "symbol" => item.symbol,
-                "local" => item.local_value,
-                "venue" => item.venue_value,
-                "detail" => item.detail,
-            ) for item in result.discrepancies
+            "kind" => string(item.kind),
+            "symbol" => item.symbol,
+            "local" => item.local_value,
+            "venue" => item.venue_value,
+            "detail" => item.detail,
+        ) for item in result.discrepancies
     ],
 )
 

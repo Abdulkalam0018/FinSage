@@ -123,11 +123,11 @@ vm_predict(model, example) = predict(
             # observations would put a belief in the record the model never formed.
             blanked = TrainingExample[
                 TrainingExample(
-                        FeatureVector(
-                            symbol = example.features.symbol, as_of = example.features.as_of,
-                        ),
-                        example.label,
-                    ) for example in vm_examples()[1:200]
+                    FeatureVector(
+                        symbol = example.features.symbol, as_of = example.features.as_of,
+                    ),
+                    example.label,
+                ) for example in vm_examples()[1:200]
             ]
             model = vm_model()
             @test_throws ArgumentError fit!(model, blanked)
@@ -140,17 +140,17 @@ vm_predict(model, example) = predict(
             examples = vm_examples()[1:300]
             relabelled = TrainingExample[
                 TrainingExample(
-                        example.features,
-                        Label(
-                            symbol = example.label.symbol,
-                            as_of = example.label.as_of,
-                            realised_at = example.label.realised_at,
-                            horizon_bars = example.label.horizon_bars,
-                            forward_log_return = 0.5,
-                            max_adverse_excursion = -0.5,
-                            max_favourable_excursion = 0.5,
-                        ),
-                    ) for example in examples
+                    example.features,
+                    Label(
+                        symbol = example.label.symbol,
+                        as_of = example.label.as_of,
+                        realised_at = example.label.realised_at,
+                        horizon_bars = example.label.horizon_bars,
+                        forward_log_return = 0.5,
+                        max_adverse_excursion = -0.5,
+                        max_favourable_excursion = 0.5,
+                    ),
+                ) for example in examples
             ]
             plain = vm_fitted(; examples = examples)
             altered = vm_fitted(; examples = relabelled)
@@ -250,11 +250,11 @@ vm_predict(model, example) = predict(
         examples = vm_examples()[1:400]
         blanked = TrainingExample[
             TrainingExample(
-                    FeatureVector(
-                        symbol = example.features.symbol, as_of = example.features.as_of,
-                    ),
-                    example.label,
-                ) for example in examples[301:400]
+                FeatureVector(
+                    symbol = example.features.symbol, as_of = example.features.as_of,
+                ),
+                example.label,
+            ) for example in examples[301:400]
         ]
 
         read_through = vm_fitted(; examples = examples)

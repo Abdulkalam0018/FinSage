@@ -24,9 +24,9 @@ flatvolwindow(n = 60, close = 100.0) = BarWindow(
 trendwindow(n = 60, rate = 0.01) = BarWindow(
     Bar[
         (
-                c = 100.0 * exp(rate * i);
-                Bar("SYNTH", DateTime(2026, 1, 5, 10, 0) + Day(i), c, c, c, c, 1.0)
-            ) for i in 0:(n - 1)
+            c = 100.0 * exp(rate * i);
+            Bar("SYNTH", DateTime(2026, 1, 5, 10, 0) + Day(i), c, c, c, c, 1.0)
+        ) for i in 0:(n - 1)
     ],
 )
 
@@ -104,9 +104,9 @@ trendwindow(n = 60, rate = 0.01) = BarWindow(
             shocked = volseries(0.9; n_bars = 40, seed = 23).bars
             shifted = Bar[
                 Bar(
-                        bar.symbol, last(calm).timestamp + Day(i), bar.open, bar.high,
-                        bar.low, bar.close, bar.volume,
-                    ) for (i, bar) in enumerate(shocked)
+                    bar.symbol, last(calm).timestamp + Day(i), bar.open, bar.high,
+                    bar.low, bar.close, bar.volume,
+                ) for (i, bar) in enumerate(shocked)
             ]
             window = BarWindow(vcat(calm, shifted))
             @test evaluate(EwmaVolatility(10), window) >
@@ -174,9 +174,9 @@ trendwindow(n = 60, rate = 0.01) = BarWindow(
             wild = volseries(0.9; n_bars = 200).bars
             calm = Bar[
                 Bar(
-                        bar.symbol, last(wild).timestamp + Day(i), bar.open, bar.high,
-                        bar.low, bar.close, bar.volume,
-                    ) for (i, bar) in enumerate(volseries(0.1; n_bars = 40, seed = 29).bars)
+                    bar.symbol, last(wild).timestamp + Day(i), bar.open, bar.high,
+                    bar.low, bar.close, bar.volume,
+                ) for (i, bar) in enumerate(volseries(0.1; n_bars = 40, seed = 29).bars)
             ]
             @test evaluate(VolatilityRatio(20, 200), BarWindow(vcat(wild, calm))) < -0.5
         end
@@ -185,9 +185,9 @@ trendwindow(n = 60, rate = 0.01) = BarWindow(
             calm = volseries(0.1; n_bars = 200).bars
             wild = Bar[
                 Bar(
-                        bar.symbol, last(calm).timestamp + Day(i), bar.open, bar.high,
-                        bar.low, bar.close, bar.volume,
-                    ) for (i, bar) in enumerate(volseries(0.9; n_bars = 40, seed = 31).bars)
+                    bar.symbol, last(calm).timestamp + Day(i), bar.open, bar.high,
+                    bar.low, bar.close, bar.volume,
+                ) for (i, bar) in enumerate(volseries(0.9; n_bars = 40, seed = 31).bars)
             ]
             @test evaluate(VolatilityRatio(20, 200), BarWindow(vcat(calm, wild))) > 0.5
         end

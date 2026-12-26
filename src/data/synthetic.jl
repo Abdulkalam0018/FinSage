@@ -140,9 +140,9 @@ function generate_series(
     # target abstract, and inference then has to consider growing a dictionary.
     bars = Bar[
         build_bar(
-                symbol, timestamps[index], open_prices[index], high_prices[index],
-                low_prices[index], close_prices[index], volumes[index], interval,
-            ) for index in 1:n_bars
+            symbol, timestamps[index], open_prices[index], high_prices[index],
+            low_prices[index], close_prices[index], volumes[index], interval,
+        ) for index in 1:n_bars
     ]
 
     parameters = Dict{String, Any}(process_parameters(process))

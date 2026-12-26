@@ -168,12 +168,12 @@ engine() = FeatureEngine(ENGINE_STORE, FeatureSet([LogReturn(1), SimpleReturn(20
                 flat_bars[1:60],
                 Bar[
                     (
-                            c = 50.0 * exp(0.01 * i);
-                            Bar(
-                                "FLAT", DateTime(2024, 1, 1, 10, 0) + Day(60 + i),
-                                c, c, c, c, 1000.0,
-                            )
-                        ) for i in 1:40
+                        c = 50.0 * exp(0.01 * i);
+                        Bar(
+                            "FLAT", DateTime(2024, 1, 1, 10, 0) + Day(60 + i),
+                            c, c, c, c, 1000.0,
+                        )
+                    ) for i in 1:40
                 ],
             )
             engine = FeatureEngine(

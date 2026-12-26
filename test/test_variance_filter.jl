@@ -214,16 +214,16 @@ end
             estimate = abs2(observation)
             reduced = Float64[
                 BayesTrade.log_variance_evidence(
-                        evolved_shape(filter, index), evolved_rate(filter, index), estimate, 1.0,
-                    ) for index in 1:n_components(filter)
+                    evolved_shape(filter, index), evolved_rate(filter, index), estimate, 1.0,
+                ) for index in 1:n_components(filter)
             ]
             full = Float64[
                 logpdf(
-                        student_t(
-                            0.0, sqrt(evolved_rate(filter, index) / evolved_shape(filter, index)),
-                            2 * evolved_shape(filter, index),
-                        ), observation,
-                    ) for index in 1:n_components(filter)
+                    student_t(
+                        0.0, sqrt(evolved_rate(filter, index) / evolved_shape(filter, index)),
+                        2 * evolved_shape(filter, index),
+                    ), observation,
+                ) for index in 1:n_components(filter)
             ]
             for index in 2:n_components(filter)
                 @test reduced[index] - reduced[1] ≈ full[index] - full[1] atol = 1.0e-12
@@ -721,8 +721,8 @@ end
             expected = Float64[
                 graded.weight_forgetting * graded.log_weights[index] +
                     BayesTrade.log_variance_evidence(
-                        evolved_shape(graded, index), evolved_rate(graded, index), 4.0e-4, 1.0,
-                    ) for index in 1:n_components(graded)
+                    evolved_shape(graded, index), evolved_rate(graded, index), 4.0e-4, 1.0,
+                ) for index in 1:n_components(graded)
             ]
             expected .-= log(sum(exp, expected))
             update!(graded, 0.02)
