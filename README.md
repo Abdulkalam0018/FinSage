@@ -1,6 +1,18 @@
 # BayesTrade.jl
 
+**Author and maintainer:** Md Abdul Kalam
+
+**GitHub:** https://github.com/Abdulkalam0018
+
 A modular, uncertainty-aware algorithmic trading system.
+
+## Resume highlights
+
+- Built a modular Bayesian trading system in Julia with closed-form conjugate inference, online volatility filtering, and hidden-Markov regime detection.
+- Designed a leak-free walk-forward backtesting pipeline with calibration, reliability scoring, model versioning, and reproducible replay.
+- Implemented deterministic pre-execution risk controls for position, sector, portfolio, drawdown, liquidity, and kill-switch limits.
+- Built a paper-trading session, JSON journal, account reconciliation, recovery paths, health checks, and broker-independent execution interface.
+- Added documented Zerodha Kite and Groww integrations behind transport abstractions, with live-trading safety gates disabled by default.
 
 > We don't predict the future. We quantify it.
 

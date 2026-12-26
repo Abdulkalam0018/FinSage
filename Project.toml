@@ -1,6 +1,6 @@
 name = "BayesTrade"
 uuid = "e40b82ff-92b0-47ec-9a83-72225fe293e6"
-authors = ["Harsh Singh"]
+authors = ["Md Abdul Kalam"]
 version = "0.1.0"
 
 [deps]
