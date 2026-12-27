@@ -4,6 +4,8 @@ FinSage uses the BayesTrade.jl package to replay historical data, estimate uncer
 and run a simulated trading session. Harsh Singh authored the original BayesTrade.jl
 implementation. Md Abdul Kalam maintains this repository.
 
+[Open the FinSage dashboard](https://abdulkalam0018.github.io/FinSage/) to explore a three-year synthetic backtest. GitHub Pages rebuilds the demo from the Julia models when changes land on `main`.
+
 ## Project highlights
 
 - Combines Bayesian return, volatility and market-regime estimates using weights learned from past predictive performance.

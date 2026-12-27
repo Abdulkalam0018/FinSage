@@ -79,9 +79,11 @@ function build_payload(symbol::AbstractString, years::Int, synthetic_demo::Bool)
     book = Portfolio(
         equity = 1.0e6, cash = 1.0e6, as_of = last(examples).features.as_of,
     )
-    return dashboard_payload(
+    payload = dashboard_payload(
         report; book = book, generated_at = now(UTC) + IST_OFFSET,
     )
+    payload["data_source"] = synthetic_demo ? "Synthetic history" : "Groww historical data"
+    return payload
 end
 
 function main(symbol::String, years::Int, serve::Bool, synthetic_demo::Bool)

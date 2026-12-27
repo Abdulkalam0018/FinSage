@@ -136,23 +136,46 @@ button.filter[aria-pressed="true"] { background: var(--accent-soft); color: var(
 footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--edge);
   color: var(--ink-faint); font-size: 12px; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+nav { display:flex; align-items:center; gap:22px; flex-wrap:wrap; padding-bottom:20px; }
+nav strong { margin-right:auto; font:700 23px Georgia,serif; letter-spacing:-1px; }
+nav a { color:var(--ink-soft); font-size:14px; text-decoration:none; }
+nav a:hover, nav a:focus-visible { color:var(--accent); text-decoration:underline; }
+header { display:block; background:#123d38; color:#f6f7eb; border:0; border-radius:16px;
+  padding:clamp(24px,4vw,48px); }
+header h1 { font:500 clamp(34px,5vw,60px)/1.12 Georgia,serif; margin:9px 0 18px; }
+header .meta, header .sym { color:#cfdfd6; }
+header .sym { font:600 13px ui-monospace,monospace; }
+h2 { scroll-margin-top:16px; }
+.scroll { max-height:560px; }
+.scroll thead th { position:sticky; top:0; background:var(--panel); }
+@media(max-width:650px) {
+  .wrap { padding:18px 14px 40px; }
+  nav { gap:12px; }
+  nav strong { width:100%; }
+  .split { grid-template-columns:minmax(0,1fr); }
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+<nav aria-label="Dashboard sections"><strong>FinSage</strong>
+  <a href="#calibration">Calibration</a><a href="#forecast">Forecasts</a>
+  <a href="#decision-log">Decisions</a><a href="#risk">Risk limits</a>
+</nav>
 <header>
-  <h1><span class="sym" id="symbol"></span> <span id="headline"></span></h1>
+  <span class="sym" id="source"></span>
+  <h1>Bayesian backtest review</h1>
   <div class="meta">
-    <span id="scored"></span><span id="generated"></span><span id="schema"></span>
+    <span id="symbol"></span><span id="scored"></span><span id="generated"></span>
   </div>
 </header>
 
-<h2>Is it calibrated</h2>
-<p class="note">Whether the stated uncertainty is honest. A model that is right on average and
-wrong about how sure it was is not usable, because the risk engine sizes on the spread.</p>
+<h2 id="calibration">Forecast calibration</h2>
+<p class="note">Compare forecast probabilities and credible intervals with observed outcomes.</p>
 <div class="cards" id="calibration-cards"></div>
 
-<h2>What it predicted, and what happened</h2>
+<h2 id="forecast">Predicted and realised returns</h2>
 <div class="panel">
   <div class="chart"><canvas id="fan" height="320"></canvas></div>
   <div class="legend">
@@ -170,7 +193,7 @@ wrong about how sure it was is not usable, because the risk engine sizes on the 
     <div class="chart"><canvas id="coverage" height="260"></canvas></div>
   </div>
   <div class="panel">
-    <h2 style="margin-top:0">Who was carrying the opinion</h2>
+    <h2 style="margin-top:0">Model weights</h2>
     <p class="note">Pool weights over time. A fused number says what the system believed; only
     the components say why.</p>
     <div class="chart"><canvas id="weights" height="260"></canvas></div>
@@ -178,7 +201,7 @@ wrong about how sure it was is not usable, because the risk engine sizes on the 
   </div>
 </div>
 
-<h2>Decisions</h2>
+<h2 id="decision-log">Decision log</h2>
 <p class="note">Every bar the system acted on or refused to, with the gate that stopped it.
 Declining because the uncertainty was too high is an outcome, not a missing trade.</p>
 <div class="filters" id="filters"></div>
@@ -190,7 +213,7 @@ Declining because the uncertainty was too high is an outcome, not a missing trad
   <tbody></tbody>
 </table></div>
 
-<h2>Risk limits in force</h2>
+<h2 id="risk">Risk limits</h2>
 <div class="cards" id="limits"></div>
 
 <footer id="footer"></footer>
@@ -207,11 +230,11 @@ const pct = (value, digits = 1) =>
   value === null || value === undefined || !isFinite(value) ? "—" : (100 * value).toFixed(digits) + "%";
 
 document.getElementById("symbol").textContent = DATA.symbol || "";
-document.getElementById("headline").textContent = "posterior review";
+document.getElementById("source").textContent = DATA.data_source || "Historical replay";
 document.getElementById("scored").textContent =
   DATA.n_scored + " scored of " + DATA.n_examples + " examples";
 document.getElementById("generated").textContent = (DATA.generated_at || "").replace("T", " ");
-document.getElementById("schema").textContent = "schema " + DATA.schema;
+
 
 /* Cards ------------------------------------------------------------------ */
 const cal = DATA.calibration || {};
@@ -445,7 +468,7 @@ function renderDecisions() {
     body.append(row);
     return;
   }
-  rows.slice(0, 500).forEach((row) => {
+  rows.forEach((row) => {
     const point = byTime.get(row.as_of) || {};
     const tr = document.createElement("tr");
     const cells = [
